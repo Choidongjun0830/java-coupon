@@ -28,13 +28,13 @@ public class CouponIssuer {
         this.observers = observers;
     }
 
+    @Transactional
     public MemberCoupon issueCoupon(Long couponId, Long memberId) {
         log.info("쿠폰 발급 요청: couponId={}, memberId={}", couponId, memberId);
-
         Member member = memberService.getMember(memberId);
         Coupon coupon = couponService.getCoupon(couponId);
+        log.info("개수 :{}", coupon.getIssueCount());
         MemberCoupon memberCoupon = issueMemberCoupon(member, coupon);
-
         observers.forEach(observer -> observer.onIssue(memberCoupon.getId()));
 
         log.info("쿠폰 발급 완료: couponId={}, memberId={}, memberCouponId={}", couponId, memberId, memberCoupon.getId());
@@ -42,8 +42,7 @@ public class CouponIssuer {
         return memberCoupon;
     }
 
-    @Transactional
-    public MemberCoupon issueMemberCoupon(Member member, Coupon coupon) {
+    private MemberCoupon issueMemberCoupon(Member member, Coupon coupon) {
         MemberCoupon memberCoupon = MemberCoupon.issue(member.getId(), coupon);
         memberCouponRepository.save(memberCoupon);
         return memberCoupon;
