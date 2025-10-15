@@ -8,11 +8,10 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.time.LocalDateTime;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "coupon")
@@ -56,9 +55,9 @@ public class Coupon {
     private LocalDateTime modifiedAt;
 
     public void issue() {
-        if (this.issueStartedAt.isAfter(LocalDateTime.now()) || this.issueEndedAt.isBefore(LocalDateTime.now())) {
-            throw new IllegalArgumentException("쿠폰을 발급할 수 없는 시간입니다.");
-        }
+//        if (this.issueStartedAt.isAfter(LocalDateTime.now()) || this.issueEndedAt.isBefore(LocalDateTime.now())) {
+//            throw new IllegalArgumentException("쿠폰을 발급할 수 없는 시간입니다.");
+//        }
         if (couponStatus.isNotIssuable() || !this.issuable) {
             throw new IllegalArgumentException("쿠폰을 발급할 수 없는 상태입니다.");
         }
